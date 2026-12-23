@@ -154,7 +154,7 @@ jobs:
             exit 0
           fi
 
-          if printf '%s\n%s\n' "$INSTALL_COMMAND" "$BUILD_COMMAND" | grep -q 'bun '; then
+          if grep -q 'bun ' <<< "$INSTALL_COMMAND"$'\n'"$BUILD_COMMAND"; then
             echo "BUN_VERSION=1.3.x" >> "$GITHUB_ENV"
             echo "Detected bun usage; defaulting BUN_VERSION=1.3.x"
           fi
